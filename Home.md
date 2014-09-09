@@ -1,11 +1,14 @@
 The IDEA plugins allows you to update your IntelliJ IDEA project files when your project's dependencies change. This plugin does not currently generate IntelliJ IDEA project files. Pull requests for additional features are welcome though. ;)
 
+**LATEST VERSION: 0.1.1**
+
+
 # Loading the Plugin
 
 Here is how you load this plugin:
 
 ```groovy
-idea = loadPlugin(id: "org.savantbuild.plugin:idea:0.1.0")
+idea = loadPlugin(id: "org.savantbuild.plugin:idea:0.1.1")
 ```
 
 
