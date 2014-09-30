@@ -1,6 +1,6 @@
 The IDEA plugins allows you to update your IntelliJ IDEA project files when your project's dependencies change. This plugin does not currently generate IntelliJ IDEA project files. Pull requests for additional features are welcome though. ;)
 
-**LATEST VERSION: 0.1.1**
+**LATEST VERSION: 0.2.0**
 
 
 # Loading the Plugin
@@ -8,7 +8,7 @@ The IDEA plugins allows you to update your IntelliJ IDEA project files when your
 Here is how you load this plugin:
 
 ```groovy
-idea = loadPlugin(id: "org.savantbuild.plugin:idea:0.1.1")
+idea = loadPlugin(id: "org.savantbuild.plugin:idea:0.2.0")
 ```
 
 
@@ -28,7 +28,7 @@ idea.settings.imlFile = Paths.get("foobar.iml")
 The other setting is more complex, but very powerful. If you have a IntelliJ IDEA project that consists of multiple modules and there are inter-module dependencies, IntelliJ allows you to specify module-to-module dependencies. This helps with compilation and refactoring. However, Savant does not how the knowledge of inter-project dependencies except via **integration builds** and standard project dependencies. Therefore, you need to tell the IDEA plugin which of your project's dependencies are actually module dependencies in the **.iml** file. This is done like this:
 
 ```groovy
-idea.moduleMap = ["com.mycompany:some-other-project:1.0.0-{integration}":"some-other-project"]
+idea.settings.moduleMap = ["com.mycompany:some-other-project:1.0.0-{integration}":"some-other-project"]
 ```
 
 What this tells the plugin is that the dependency **com.mycompany:some-other-project:1.0.0-{integration}** is really on the project module **some-other-project**.
@@ -38,19 +38,20 @@ What this tells the plugin is that the dependency **com.mycompany:some-other-pro
 The final setting you can change is the dependenciesMap setting. This setting controls how Savant dependency groups map to IntelliJ IDEA scopes and how dependencies are fetched. Here is the default value for this setting:
 
 ```groovy
-Map<String, List<Map<String, Object>>> dependenciesMap = [
+idea.settings.dependenciesMap = [
     "PROVIDED": [
         [group: "provided", transitive: true, fetchSource: true, transitiveGroups: ["provided", "compile", "runtime"]]
     ],
     "COMPILE": [
         [group: "compile", transitive: false, fetchSource: true]
     ],
-    "RUNTIME": [
-        [group: "runtime", transitive: true, fetchSource: true, transitiveGroups: ["compile", "runtime"]]
-    ],
     "TEST": [
-        [group: "test-compile", transitive: false, fetchSource: true],
+        [group: "test-compile", transitive: true, fetchSource: true, transitiveGroups: ["compile", "runtime"]],
         [group: "test-runtime", transitive: true, fetchSource: true, transitiveGroups: ["compile", "runtime"]]
+    ],
+    "RUNTIME": [
+        [group: "compile", transitive: true, fetchSource: true, transitiveGroups: ["compile", "runtime"]],
+        [group: "runtime", transitive: true, fetchSource: true, transitiveGroups: ["compile", "runtime"]]
     ]
 ]
 ```
