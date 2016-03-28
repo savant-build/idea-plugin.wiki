@@ -2,9 +2,7 @@
 
 The IDEA plugins allows you to update your IntelliJ IDEA project files when your project's dependencies change. This plugin does not currently generate IntelliJ IDEA project files. Pull requests for additional features are welcome though. ;)
 
-**LATEST VERSION: 0.4.4**
-
-**NOTE:** _The 0.4.4 version of this plugin is only compatible with Savant version 0.4.0 or higher. If you are running Savant version 0.2.x, use a 0.2.x version of this plugin. If you are running Savant version 0.3.x, use a 0.3.x version of this plugin.
+**LATEST VERSION: 1.0.1**
 
 
 ## Loading the Plugin
@@ -12,7 +10,7 @@ The IDEA plugins allows you to update your IntelliJ IDEA project files when your
 Here is how you load this plugin:
 
 ```groovy
-idea = loadPlugin(id: "org.savantbuild.plugin:idea:0.4.4")
+idea = loadPlugin(id: "org.savantbuild.plugin:idea:1.0.1")
 ```
 
 
@@ -22,6 +20,12 @@ The IDEA provides a couple of settings that help you control how it behaves. Non
 
 ### IML File
 The first setting changes the **.iml** that the plugin updates. Some projects have different names than the **.iml** file and this setting allows you to configure the file to use. Here is an example:
+
+```groovy
+idea.settings.imlFile = "foobar.iml"
+```
+
+You can also specify the setting using the Java Path object like this:
 
 ```groovy
 idea.settings.imlFile = Paths.get("foobar.iml")
